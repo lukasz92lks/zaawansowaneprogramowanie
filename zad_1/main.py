@@ -1,5 +1,6 @@
 import csv
 from fastapi import FastAPI
+from pathlib import Path
 
 app = FastAPI()
 
@@ -32,13 +33,14 @@ class Tag:
                 
 @app.get("/")
 def read_root():
-    return {"Hello": "World"}
+    return {"hello": "world"}
 
 
 @app.get("/movies")
 def get_movies():
+    csv_path = Path(__file__).parent / "movies.csv"
     movies = []
-    with open("movies.csv", newline="", encoding="utf-8") as file:
+    with open(csv_path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
             movie = Movie(row["movieId"], row["title"], row["genres"])
@@ -48,8 +50,9 @@ def get_movies():
 
 @app.get("/links")
 def get_links():
+    csv_path = Path(__file__).parent / "links.csv"
     links = []
-    with open("links.csv", newline="", encoding="utf-8") as file:
+    with open(csv_path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
             link = Link(row["movieId"], row["imdbId"], row["tmdbId"])
@@ -59,8 +62,9 @@ def get_links():
 
 @app.get("/ratings")
 def get_ratings():
+    csv_path = Path(__file__).parent / "ratings.csv"
     ratings = []
-    with open("ratings.csv", newline="", encoding="utf-8") as file:
+    with open(csv_path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
             rating = Rating(row["userId"], row["movieId"], row["rating"], row["timestamp"])
@@ -70,10 +74,11 @@ def get_ratings():
 
 @app.get("/tags")
 def get_tags():
+    csv_path = Path(__file__).parent / "tags.csv"
     tags = []
-    with open("tags.csv", newline="", encoding="utf-8") as file:
+    with open(csv_path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
-            tag = Rating(row["userId"], row["movieId"], row["tag"], row["timestamp"])
+            tag = Tag(row["userId"], row["movieId"], row["tag"], row["timestamp"])
             tags.append(tag.__dict__)
     return tags
