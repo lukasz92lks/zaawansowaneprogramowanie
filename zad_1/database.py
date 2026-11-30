@@ -50,3 +50,11 @@ class Tag(Base):
     movieId: Mapped[int] = mapped_column(ForeignKey("movies.movieId"))
     tag: Mapped[str]
     timestamp: Mapped[int]
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
