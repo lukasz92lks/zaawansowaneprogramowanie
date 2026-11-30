@@ -4,7 +4,10 @@ import requests
 from concurrent.futures import ThreadPoolExecutor
 
 API_URL = "http://127.0.0.1:8000/analyze_img"
-IMAGE_URL = "https://images.pexels.com/photos/37608890/pexels-photo-37608890.jpeg"
+IMAGE_URL = (
+    "https://images.pexels.com/photos/7551186/"
+    "pexels-photo-7551186.jpeg"
+)
 
 
 def send_request(i):
@@ -12,7 +15,7 @@ def send_request(i):
     response = requests.get(API_URL, params={"url": IMAGE_URL}, timeout=300)
     elapsed = time.perf_counter() - start
     print(f"#{i:>2}: {response.status_code} {response.json()} "
-      f"{elapsed:.2f}s")
+          f"{elapsed:.2f}s")
     return elapsed
 
 
